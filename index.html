@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrotech Calculus: Ganoderma Spread in Malaysian Oil Palm</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans minimum-h-screen pb-12">
+
+    <header class="bg-emerald-800 text-white py-6 px-4 shadow-md mb-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold">Ganoderma Disease Dynamics</h1>
+                <p class="text-emerald-200 mt-1">Application of Derivatives $f'(x)$ in Malaysian Agrotech</p>
+            </div>
+            <div class="mt-4 md:mt-0 bg-emerald-700 px-4 py-2 rounded-lg text-sm border border-emerald-600">
+                <strong>Program Context:</strong> SFA Agrotech (Oil Palm Pathology)
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1 space-y-6">
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h2 class="text-xl font-bold text-emerald-950 mb-3 flex items-center gap-2">
+                    <span>🌱</span> The Bioscience Problem
+                </h2>
+                <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                    <em>Ganoderma boninense</em> causes Basal Stem Rot (BSR), the most destructive disease affecting Malaysian oil palm plantations. It leads to severe yield decline and eventual tree death. In a typical replanted plot (oil palm block), the infection rate follows a sigmoidal growth curve as the fungus spreads through root contact.
+                </p>
+                <div class="text-xs bg-gray-50 p-3 rounded border border-gray-200 text-gray-500">
+                    <strong>Realistic Baseline Data Reference:</strong> Based on historical epidemiological trends mapped by the <em>Malaysian Palm Oil Board (MPOB)</em> and academic reviews like <em>"Ganoderma Disease in Oil Palm: Current Insights"</em> (MPOB / ScienceDirect).
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <h2 class="text-xl font-bold text-emerald-950 mb-3 flex items-center gap-2">
+                    <span>📊</span> The Mathematical Model
+                </h2>
+                <p class="text-sm text-gray-600 mb-4">
+                    Let $f(x)$ represent the cumulative infection rate (%) of the block, where $x$ is the number of years after planting.
+                </p>
+                
+                <div class="space-y-4 bg-emerald-50 p-4 rounded-lg border border-emerald-100 text-sm">
+                    <div>
+                        <span class="block font-semibold text-emerald-900">Infection Function, $f(x)$:</span>
+                        <div class="bg-white p-2 rounded mt-1 font-mono text-center text-emerald-800 font-bold shadow-sm">
+                            f(x) = 100 / (1 + 50 · e^(-0.4x))
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block font-semibold text-emerald-900">First Derivative, $f'(x)$ (Rate of Spread):</span>
+                        <p class="text-xs text-gray-500 mb-1">Calculated via the Chain and Quotient rules:</p>
+                        <div class="bg-white p-2 rounded mt-1 font-mono text-center text-emerald-800 font-bold shadow-sm text-xs">
+                            f'(x) = [2000 · e^(-0.4x)] / (1 + 50 · e^(-0.4x))^2
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-3 italic">
+                    *The derivative $f'(x)$ gives us the **instantaneous velocity of infection spread** (% increase per year).*
+                </p>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-emerald-950">Interactive Epidemiological Curve</h2>
+                        <p class="text-xs text-gray-500">Click anywhere on the chart line or grid points to calculate the derivative at that exact year.</p>
+                    </div>
+                    <span class="mt-2 sm:mt-0 text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full animate-pulse">
+                        👆 Click Graph to Calculate f'(x)
+                    </span>
+                </div>
+                
+                <div class="relative h-80 md:h-96 w-full">
+                    <canvas id="yieldChart"></canvas>
+                </div>
+            </div>
+
+            <div id="resultCard" class="bg-slate-900 text-white p-6 rounded-xl shadow-lg transition-all duration-300 transform scale-100 opacity-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">
+                    Calculus Analysis Output
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-slate-800 pb-4 mb-4">
+                    <div>
+                        <span class="block text-xs text-slate-400">Selected Timeline</span>
+                        <span id="outYear" class="text-2xl font-bold text-white">Year 10.0</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-slate-400">Infection Level $f(x)$</span>
+                        <span id="outInfection" class="text-2xl font-bold text-amber-400">52.2%</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-slate-400">Derivative $f'(x)$ (Spread Velocity)</span>
+                        <span id="outDerivative" class="text-2xl font-bold text-red-400">4.99% / year</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="block text-xs text-slate-400 mb-1">Layman's Agrotech Interpretation:</span>
+                    <p id="outExplanation" class="text-sm text-slate-200 italic leading-relaxed">
+                        At Year 10, the disease is spreading at its peak velocity. For every year that passes right now, roughly an additional 5% of the plantation block's standing palms will begin showing symptoms of Basal Stem Rot. Immediate sanitation or trunk injection interventions are highly critical.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-4 mt-12 text-center text-xs text-gray-400">
+        Agrotech Calculus Module • Single File Index App demonstration using Chart.js v4.x
+    </footer>
+
+    <script>
+        // 1. Define the mathematical functions
+        // f(x) = 100 / (1 + 50 * e^(-0.4 * x))
+        function f(x) {
+            return 100 / (1 + 50 * Math.exp(-0.4 * x));
+        }
+
+        // f'(x) = (2000 * e^(-0.4 * x)) / (1 + 50 * Math.exp(-0.4 * x))^2
+        function f_prime(x) {
+            const numerator = 2000 * Math.exp(-0.4 * x);
+            const denominator = Math.pow(1 + 50 * Math.exp(-0.4 * x), 2);
+            return numerator / denominator;
+        }
+
+        // 2. Generate data points for the initial chart render (Years 0 to 25)
+        const yearsData = [];
+        const infectionData = [];
+        for (let x = 0; x <= 25; x += 0.5) {
+            yearsData.push(x);
+            infectionData.push(f(x).toFixed(2));
+        }
+
+        // 3. Initialize Chart.js
+        const ctx = document.getElementById('yieldChart').getContext('2d');
+        const yieldChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: yearsData,
+                datasets: [{
+                    label: 'Block Infection Rate (%)',
+                    data: infectionData,
+                    borderColor: '#10b981', // Emerald 500
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 0,
+                    pointHoverRadius: 6,
+                    pointHoverBackgroundColor: '#ef4444' // Red hover indicator
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Years Post-Planting (x)',
+                            color: '#374151',
+                            font: { weight: 'bold' }
+                        }
+                    },
+                    y: {
+                        min: 0,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Total Infected Area % (f(x))',
+                            color: '#374151',
+                            font: { weight: 'bold' }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                },
+                // Trigger action on canvas click
+                onClick: (e) => {
+                    const points = yieldChart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
+                    if (points.length > 0) {
+                        const index = points[0].index;
+                        const selectedYear = yearsData[index];
+                        updateAnalysis(selectedYear);
+                    }
+                }
+            }
+        });
+
+        // 4. Update UI with Calculus Output & Layman Interpretations 
+        function updateAnalysis(x) {
+            const fx = f(x);
+            const fPrimeX = f_prime(x);
+
+            // Update DOM Values
+            document.getElementById('outYear').innerText = `Year ${x.toFixed(1)}`;
+            document.getElementById('outInfection').innerText = `${fx.toFixed(1)}%`;
+            document.getElementById('outDerivative').innerText = `${fPrimeX.toFixed(2)}% / year`;
+
+            // Dynamic Bio-layman explanations based on derivative thresholds
+            let explanation = "";
+            if (x < 5) {
+                explanation = `At Year ${x.toFixed(1)}, the infection rate is quite low (${fx.toFixed(1)}%), and the derivative $f'(x)$ is tiny (${fPrimeX.toFixed(2)}% per year). This is the 'Lag Phase'. The disease is incubating silently in roots. Farmers might miss it, but preventative soil sanitization now saves millions later.`;
+            } else if (x >= 5 && x <= 13) {
+                explanation = `At Year ${x.toFixed(1)}, the derivative is near its absolute peak value at (${fPrimeX.toFixed(2)}% per year)! This represents the explosive 'Log Phase'. The epidemic is tearing through adjacent oil palm root systems at maximum speed. Field intervention is desperately needed to halt catastrophic yield crash.`;
+            } else {
+                explanation = `At Year ${x.toFixed(1)}, the infection is slowing down in terms of velocity ($f'(x)$ = ${fPrimeX.toFixed(2)}% per year) because most of the vulnerable trees have already caught the disease (${fx.toFixed(1)}% total infection). This is the 'Burnout Phase'. Replanting strategies must be drawn up immediately.`;
+            }
+
+            document.getElementById('outExplanation').innerText = explanation;
+
+            // Simple visual punch/animation feedback on click
+            const card = document.getElementById('resultCard');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-102');
+            setTimeout(() => {
+                card.classList.remove('scale-102');
+                card.classList.add('scale-100');
+            }, 150);
+        }
+
+        // Initialize display to show calculation for Year 10 on start load
+        updateAnalysis(10);
+    </script>
+</body>
+</html>
